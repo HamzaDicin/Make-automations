@@ -1,0 +1,14 @@
+# invented test data / données inventées
+n,action,entree,resultat_attendu
+1,prelevement,Chantier A ; Dalle R+1 ; fck 25 ; coulé 2026-12-15 ; 7 et 28 j ; Technicien A,2 lignes : 2026-12-22 et 2027-01-12
+2,prelevement,"Chantier B ; Semelles file 3 ; fck 30 ; coulé 2026-12-01 ; 7, 14 et 21 j ; Technicien B","3 lignes : 2026-12-08, 2026-12-15, 2026-12-22"
+3,prelevement,Chantier A ; (ouvrage vide) ; fck 25 ; coulé 2026-12-20,Refusé : ouvrage manquant
+4,prelevement,Chantier A ; Poteaux ; fck 250 ; coulé 2026-12-20,Refusé : fck hors limites
+5,prelevement,Chantier A ; Poteaux ; fck 25 ; coulé 2027-01-20,Refusé : date dans le futur
+6,prelevement,Même envoi que n° 1 (double appui),Refusé : déjà enregistré
+7,resultat,"Réf. n° 1 ; 7 j ; 18,2 / 17,9 / 18,5 ; 2026-12-22","Moyenne 18,2 : conforme à cet âge (seuil 16,3)"
+8,resultat,"Réf. n° 2 ; 7 j ; 14,0 / 15,1 ; 2026-12-08","Moyenne 14,6 : à surveiller (seuil 19,5), e-mail"
+9,resultat,"Réf. n° 1 ; 28 j ; 24 / 25 / 23,5 ; 2026-12-22","Refusé : trop tôt, prévu le 2027-01-12"
+10,resultat,"Réf. 28 j, fck 25 ; 22,1 / 20,4 / 21,0 ; à la date prévue","Moyenne 21,2 : décision attendue, e-mail"
+11,resultat,Réf. B000000-000000 ; 7 j ; 20,Refusé : référence inconnue
+12,decision,Lien de l'e-mail n° 10 ; Essai complémentaire ; Ingénieur A ; carottage prévu,Décision enregistrée ; un second envoi est refusé

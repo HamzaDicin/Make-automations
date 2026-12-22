@@ -1,0 +1,71 @@
+{
+  "product_name": "Alerte Béton",
+  "one_line": "Rappelle chaque essai d'écrasement, contrôle le résultat et demande la décision de l'ingénieur",
+  "complexity": "advanced",
+  "complex_parts": [
+    "branching",
+    "memory",
+    "human_approval",
+    "error_handling",
+    "several_scenarios",
+    "loops",
+    "scheduled_follow_up"
+  ],
+  "scenarios": [
+    {
+      "name": "[beton-essais-ecrasement] 1 Saisie et contrôle",
+      "id": 9344212,
+      "url": "https://eu1.make.com/REPLACE_ME_TEAM/scenarios/9344212",
+      "role": "Shows the phone form, records pours, checks results, emails the engineer and records decisions",
+      "trigger": "instant",
+      "blueprint": "automation/blueprint-1.json"
+    },
+    {
+      "name": "[beton-essais-ecrasement] 2 Rappel du matin",
+      "id": 9344214,
+      "url": "https://eu1.make.com/REPLACE_ME_TEAM/scenarios/9344214",
+      "role": "Emails one list each morning: tests today, tomorrow, late, and decisions waiting",
+      "trigger": "daily at 06:40",
+      "blueprint": "automation/blueprint-2.json"
+    }
+  ],
+  "connections": [
+    {
+      "app": "Google Sheets",
+      "name": "existing Google connection"
+    },
+    {
+      "app": "Gmail",
+      "name": "existing Gmail connection"
+    }
+  ],
+  "usage": {
+    "operations_per_run": 9,
+    "runs_per_month": 62,
+    "operations_per_month": 710
+  },
+  "how_it_works": [
+    "Le technicien saisit le coulage sur son téléphone",
+    "Les dates d'essai sont calculées et une référence est donnée",
+    "Chaque matin, l'ingénieur reçoit la liste des essais et des retards",
+    "Le résultat du laboratoire est contrôlé dès sa saisie",
+    "Si le résultat final est faible, l'ingénieur enregistre sa décision"
+  ],
+  "test": {
+    "status": "not_run",
+    "on": "2026-12-22",
+    "execution_id": null,
+    "note": "No complete run: both active-scenario slots of the Free plan are used by other scenarios. The main modules were run one by one in Make with test data (execution ids in automation/README.md). The router, the branches, the aggregators, the web pages and the error replies have not run."
+  },
+  "client_must_connect": [
+    "Google Sheets",
+    "Gmail"
+  ],
+  "limits": [
+    "It does not accept or reject concrete: the engineer decides",
+    "The early-age alert levels are our default, to be set by the project engineer",
+    "With the 7, 14 and 21 day option there is no 28-day check, so a low result gives an alert and not a decision request",
+    "It does not do the full conformity check of NF EN 206/CN",
+    "Anyone who has the form link can enter data, so share it only with the team"
+  ]
+}

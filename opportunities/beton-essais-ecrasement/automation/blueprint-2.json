@@ -1,0 +1,124 @@
+{
+ "name": "[beton-essais-ecrasement] 2 Rappel du matin",
+ "format": "flat module list, as accepted by Make's scenario_create tool",
+ "scheduling": {
+  "type": "daily",
+  "time": "06:40"
+ },
+ "modules": [
+  {
+   "id": 1,
+   "module": "google-sheets:filterRows",
+   "version": 2,
+   "root": "main",
+   "label": "Essais à faire et décisions attendues",
+   "config": {
+    "parameters": {
+     "__IMTCONN__": "REPLACE_ME_GOOGLE_CONNECTION"
+    },
+    "mapper": {
+     "from": "drive",
+     "spreadsheetId": "REPLACE_ME_SPREADSHEET_ID",
+     "sheetId": "Registre",
+     "includesHeaders": true,
+     "tableFirstRow": "A1:Z1",
+     "limit": 500,
+     "orderBy": "H",
+     "fieldType": "string",
+     "sortOrder": "asc",
+     "filter": [
+      [
+       {
+        "a": "L",
+        "o": "text:equal",
+        "b": "À faire"
+       }
+      ],
+      [
+       {
+        "a": "L",
+        "o": "text:equal",
+        "b": "Décision attendue"
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": 2,
+   "module": "util:TextAggregator",
+   "version": 1,
+   "follows": 1,
+   "label": "Une seule liste, en retard d'abord",
+   "filter": {
+    "name": "Jusqu'à demain, ou décision attendue",
+    "conditions": [
+     [
+      {
+       "a": "{{1.__ROW_NUMBER__}}",
+       "o": "exist"
+      },
+      {
+       "a": "{{1.`11`}}",
+       "o": "text:equal",
+       "b": "Décision attendue"
+      }
+     ],
+     [
+      {
+       "a": "{{1.__ROW_NUMBER__}}",
+       "o": "exist"
+      },
+      {
+       "a": "{{parseNumber(ifempty(replace(1.`7`; \"/[^0-9]/g\"; \"\"); \"0\"); \".\")}}",
+       "o": "number:lessorequal",
+       "b": "{{parseNumber(formatDate(addDays(now; 1); \"YYYYMMDD\"; \"Africa/Djibouti\"); \".\")}}"
+      }
+     ]
+    ]
+   },
+   "config": {
+    "parameters": {
+     "feeder": 1,
+     "rowSeparator": ""
+    },
+    "mapper": {
+     "value": "<tr><td style=\"padding:6px\"><b>{{if(1.`11` = \"Décision attendue\"; \"DÉCISION ATTENDUE\"; if(parseNumber(replace(1.`7`; \"/[^0-9]/g\"; \"\"); \".\") < parseNumber(formatDate(now; \"YYYYMMDD\"; \"Africa/Djibouti\"); \".\"); \"EN RETARD\"; if(parseNumber(replace(1.`7`; \"/[^0-9]/g\"; \"\"); \".\") = parseNumber(formatDate(now; \"YYYYMMDD\"; \"Africa/Djibouti\"); \".\"); \"Aujourd'hui\"; \"Demain\")))}}</b></td><td style=\"padding:6px\">{{1.`7`}}</td><td style=\"padding:6px\">{{1.`1`}}, {{1.`6`}} jours</td><td style=\"padding:6px\">{{escapeHTML(1.`2`)}}, {{escapeHTML(1.`3`)}}</td></tr>"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "module": "google-email:sendAnEmail",
+   "version": 4,
+   "follows": 2,
+   "label": "Envoyer la liste à l'ingénieur",
+   "filter": {
+    "name": "Seulement s'il y a quelque chose",
+    "conditions": [
+     [
+      {
+       "a": "{{2.text}}",
+       "o": "text:contain",
+       "b": "<tr>"
+      }
+     ]
+    ]
+   },
+   "config": {
+    "parameters": {
+     "__IMTCONN__": "REPLACE_ME_GMAIL_CONNECTION"
+    },
+    "mapper": {
+     "to": [
+      "REPLACE_ME_ENGINEER_EMAIL"
+     ],
+     "bodyType": "rawHtml",
+     "subject": "[Alerte Béton] {{length(split(2.text; \"<tr>\"))}} point(s) à suivre, {{formatDate(now; \"DD/MM/YYYY\"; \"Africa/Djibouti\")}}",
+     "content": "<h3>Essais d'écrasement à suivre</h3><table border=\"1\" style=\"border-collapse:collapse\"><tr><th style=\"padding:6px\">Point</th><th style=\"padding:6px\">Prévu le</th><th style=\"padding:6px\">Référence</th><th style=\"padding:6px\">Chantier et ouvrage</th></tr>{{2.text}}</table><p>Une ligne revient chaque matin tant que le résultat ou la décision manque.</p>"
+    }
+   }
+  }
+ ]
+}

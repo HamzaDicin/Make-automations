@@ -1,0 +1,754 @@
+{
+ "name": "[beton-essais-ecrasement] 1 Saisie et contrôle",
+ "format": "flat module list, as accepted by Make's scenario_create tool",
+ "scheduling": {
+  "type": "immediately"
+ },
+ "settings": {
+  "sequential": true
+ },
+ "modules": [
+  {
+   "id": 1,
+   "module": "gateway:CustomWebHook",
+   "version": 1,
+   "root": "main",
+   "label": "Formulaire du téléphone",
+   "config": {}
+  },
+  {
+   "id": 2,
+   "module": "builtin:BasicRouter",
+   "version": 1,
+   "follows": 1,
+   "config": {}
+  },
+  {
+   "id": 3,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "label": "Afficher le formulaire",
+   "parent": {
+    "moduleId": 2,
+    "kind": "route",
+    "index": 0
+   },
+   "filter": {
+    "name": "Ouverture simple",
+    "conditions": [
+     [
+      {
+       "a": "{{1.action}}",
+       "o": "notexist"
+      },
+      {
+       "a": "{{1.page}}",
+       "o": "notexist"
+      }
+     ]
+    ]
+   },
+   "config": {
+    "mapper": {
+     "status": 200,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Alerte Béton</title><body style=\"font:18px/1.5 system-ui;max-width:520px;margin:20px auto;padding:0 16px;color:#1d2a30\"><h2>Alerte Béton</h2><details open><summary><b>1. Nouveau prélèvement</b></summary><form method=\"post\"><input type=\"hidden\" name=\"action\" value=\"prelevement\"><input type=\"hidden\" name=\"depot\" value=\"{{uuid}}\"><label>Chantier<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"chantier\" required maxlength=\"80\"></label><label>Partie d'ouvrage<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"ouvrage\" required maxlength=\"80\"></label><label>Résistance demandée fck (MPa), pour la même forme d'éprouvette<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"fck\" required type=\"number\" step=\"0.1\" min=\"8\" max=\"100\"></label><label>Coulé le<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"coule_le\" required type=\"date\" value=\"{{formatDate(now; \"YYYY-MM-DD\"; \"Africa/Djibouti\")}}\"></label><label>Essais prévus<select style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"ages\"><option value=\"7,28\">7 et 28 jours</option><option value=\"7,14,28\">7, 14 et 28 jours</option><option value=\"7,14,21\">7, 14 et 21 jours</option><option value=\"28\">28 jours</option></select></label><label>Votre nom<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"saisi_par\" required maxlength=\"60\"></label><button style=\"width:100%;font-size:18px;padding:14px;background:#0e6b4f;color:#fff;border:0;border-radius:8px\">Enregistrer</button></form></details><hr><details><summary><b>2. Résultat du laboratoire</b></summary><form method=\"post\"><input type=\"hidden\" name=\"action\" value=\"resultat\"><label>Référence (ex. B261222-071500)<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"reference\" required ></label><label>Âge<select style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"age\"><option value=\"7\">7 jours</option><option value=\"14\">14 jours</option><option value=\"21\">21 jours</option><option value=\"28\">28 jours</option></select></label><label>Éprouvette 1 (MPa)<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"r1\" required inputmode=\"decimal\"></label><label>Éprouvette 2 (MPa)<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"r2\" inputmode=\"decimal\"></label><label>Éprouvette 3 (MPa)<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"r3\" inputmode=\"decimal\"></label><label>Écrasé le<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"essai_le\" required type=\"date\" value=\"{{formatDate(now; \"YYYY-MM-DD\"; \"Africa/Djibouti\")}}\"></label><button style=\"width:100%;font-size:18px;padding:14px;background:#0e6b4f;color:#fff;border:0;border-radius:8px\">Enregistrer</button></form></details></body></html>"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "label": "Afficher la page de décision",
+   "parent": {
+    "moduleId": 2,
+    "kind": "route",
+    "index": 1
+   },
+   "filter": {
+    "name": "Lien de décision",
+    "conditions": [
+     [
+      {
+       "a": "{{1.action}}",
+       "o": "notexist"
+      },
+      {
+       "a": "{{1.page}}",
+       "o": "text:equal",
+       "b": "decision"
+      }
+     ]
+    ]
+   },
+   "config": {
+    "mapper": {
+     "status": 200,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Alerte Béton</title><body style=\"font:18px/1.5 system-ui;max-width:520px;margin:20px auto;padding:0 16px;color:#1d2a30\"><h2>Décision de l'ingénieur</h2><p>{{escapeHTML(1.reference)}}, essai à {{escapeHTML(1.age)}} jours</p><form method=\"post\"><input type=\"hidden\" name=\"action\" value=\"decision\"><input type=\"hidden\" name=\"reference\" value=\"{{escapeHTML(1.reference)}}\"><input type=\"hidden\" name=\"age\" value=\"{{escapeHTML(1.age)}}\"><input type=\"hidden\" name=\"jeton\" value=\"{{escapeHTML(1.jeton)}}\"><label>Décision<select style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"decision\"><option value=\"Essai complémentaire\">Essai complémentaire</option><option value=\"Accepté avec justification\">Accepté avec justification</option><option value=\"Renforcer ou démolir\">Renforcer ou démolir</option></select></label><label>Motif<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"commentaire\" required maxlength=\"300\"></label><label>Votre nom<input style=\"width:100%;font-size:18px;padding:10px;margin:4px 0 12px;box-sizing:border-box\" name=\"nom\" required maxlength=\"60\"></label><button style=\"width:100%;font-size:18px;padding:14px;background:#0e6b4f;color:#fff;border:0;border-radius:8px\">Enregistrer</button></form></body></html>"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "module": "google-sheets:filterRows",
+   "version": 2,
+   "label": "Chercher dans le registre",
+   "parent": {
+    "moduleId": 2,
+    "kind": "route",
+    "index": 2
+   },
+   "filter": {
+    "name": "Formulaire envoyé",
+    "conditions": [
+     [
+      {
+       "a": "{{1.action}}",
+       "o": "exist"
+      }
+     ]
+    ]
+   },
+   "config": {
+    "parameters": {
+     "__IMTCONN__": "REPLACE_ME_GOOGLE_CONNECTION"
+    },
+    "mapper": {
+     "from": "drive",
+     "spreadsheetId": "REPLACE_ME_SPREADSHEET_ID",
+     "sheetId": "Registre",
+     "includesHeaders": true,
+     "tableFirstRow": "A1:Z1",
+     "limit": 3,
+     "filter": [
+      [
+       {
+        "a": "A",
+        "o": "text:equal",
+        "b": "{{upper(trim(ifempty(1.reference; \"-\")))}}-{{ifempty(1.age; \"-\")}}J"
+       }
+      ],
+      [
+       {
+        "a": "P",
+        "o": "text:equal",
+        "b": "{{ifempty(1.depot; \"-\")}}"
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": 6,
+   "module": "builtin:BasicAggregator",
+   "version": 1,
+   "follows": 5,
+   "label": "Ligne trouvée ou non",
+   "config": {
+    "parameters": {
+     "feeder": 5
+    },
+    "mapper": {
+     "ligne": "{{5.__ROW_NUMBER__}}",
+     "reference": "{{5.`1`}}",
+     "chantier": "{{5.`2`}}",
+     "ouvrage": "{{5.`3`}}",
+     "fck": "{{5.`4`}}",
+     "coule": "{{5.`5`}}",
+     "age": "{{5.`6`}}",
+     "prevu": "{{5.`7`}}",
+     "statut": "{{5.`11`}}",
+     "jeton": "{{5.`16`}}"
+    }
+   }
+  },
+  {
+   "id": 7,
+   "module": "util:SetVariables",
+   "version": 1,
+   "follows": 6,
+   "label": "Réglages et valeurs lues",
+   "config": {
+    "mapper": {
+     "variables": [
+      {
+       "name": "url",
+       "value": "REPLACE_ME_WEBHOOK_URL"
+      },
+      {
+       "name": "ingenieur",
+       "value": "REPLACE_ME_ENGINEER_EMAIL"
+      },
+      {
+       "name": "trouve",
+       "value": "{{if(ifempty(6.array[1].ligne; 0) > 0; length(6.array); 0)}}"
+      },
+      {
+       "name": "fck",
+       "value": "{{parseNumber(ifempty(replace(replace(1.fck; \",\"; \".\"); \"/[^0-9.]/g\"; \"\"); \"0\"); \".\")}}"
+      },
+      {
+       "name": "coule",
+       "value": "{{parseNumber(ifempty(replace(1.coule_le; \"/[^0-9]/g\"; \"\"); \"0\"); \".\")}}"
+      },
+      {
+       "name": "aujourdhui",
+       "value": "{{parseNumber(formatDate(now; \"YYYYMMDD\"; \"Africa/Djibouti\"); \".\")}}"
+      },
+      {
+       "name": "p1",
+       "value": "{{parseNumber(ifempty(replace(replace(1.r1; \",\"; \".\"); \"/[^0-9.]/g\"; \"\"); \"0\"); \".\")}}"
+      },
+      {
+       "name": "p2",
+       "value": "{{parseNumber(ifempty(replace(replace(1.r2; \",\"; \".\"); \"/[^0-9.]/g\"; \"\"); \"0\"); \".\")}}"
+      },
+      {
+       "name": "p3",
+       "value": "{{parseNumber(ifempty(replace(replace(1.r3; \",\"; \".\"); \"/[^0-9.]/g\"; \"\"); \"0\"); \".\")}}"
+      },
+      {
+       "name": "essai",
+       "value": "{{parseNumber(ifempty(replace(1.essai_le; \"/[^0-9]/g\"; \"\"); \"0\"); \".\")}}"
+      },
+      {
+       "name": "prevu",
+       "value": "{{parseNumber(ifempty(replace(6.array[1].prevu; \"/[^0-9]/g\"; \"\"); \"0\"); \".\")}}"
+      },
+      {
+       "name": "lfck",
+       "value": "{{parseNumber(ifempty(replace(replace(6.array[1].fck; \",\"; \".\"); \"/[^0-9.]/g\"; \"\"); \"0\"); \".\")}}"
+      },
+      {
+       "name": "lage",
+       "value": "{{parseNumber(ifempty(replace(6.array[1].age; \"/[^0-9]/g\"; \"\"); \"0\"); \".\")}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 8,
+   "module": "util:SetVariables",
+   "version": 1,
+   "follows": 7,
+   "label": "Contrôles et calculs",
+   "config": {
+    "mapper": {
+     "variables": [
+      {
+       "name": "controle",
+       "value": "{{if(1.action = \"prelevement\"; if(7.trouve > 0; \"Ce prélèvement est déjà enregistré.\"; if(length(trim(ifempty(1.chantier; \"\"))) = 0; \"Indiquez le chantier.\"; if(length(trim(ifempty(1.ouvrage; \"\"))) = 0; \"Indiquez la partie d'ouvrage.\"; if(7.fck < 8 | 7.fck > 100; \"La résistance demandée doit être entre 8 et 100 MPa.\"; if(7.coule < 20200101 | 7.coule > 7.aujourdhui; \"La date de coulage est absente, fausse ou dans le futur.\"; if(1.ages != \"7,28\" & 1.ages != \"7,14,28\" & 1.ages != \"7,14,21\" & 1.ages != \"28\"; \"Choisissez les âges d'essai dans la liste.\"; if(length(trim(ifempty(1.saisi_par; \"\"))) = 0; \"Indiquez votre nom.\"; \"OK\"))))))); if(1.action = \"resultat\"; if(7.trouve = 0; \"Référence ou âge inconnu. Vérifiez l'étiquette.\"; if(6.array[1].statut != \"À faire\"; \"Un résultat existe déjà pour cet essai. Il n'a pas été remplacé.\"; if(7.p1 = 0; \"Indiquez au moins la première éprouvette.\"; if(max(7.p1; 7.p2; 7.p3) > 150; \"Un résultat dépasse 150 MPa. Vérifiez l'unité.\"; if(7.essai < 20200101 | 7.essai > 7.aujourdhui; \"La date d'écrasement est absente, fausse ou dans le futur.\"; if(7.essai < 7.prevu; \"Essai trop tôt : la date prévue n'est pas atteinte.\"; \"OK\")))))); if(1.action = \"decision\"; if(7.trouve = 0; \"Lien inconnu.\"; if(6.array[1].jeton != 1.jeton; \"Lien non valable.\"; if(6.array[1].statut != \"Décision attendue\"; \"Une décision est déjà enregistrée pour cet essai.\"; if(1.decision != \"Essai complémentaire\" & 1.decision != \"Accepté avec justification\" & 1.decision != \"Renforcer ou démolir\"; \"Choisissez une décision dans la liste.\"; if(length(trim(ifempty(1.commentaire; \"\"))) = 0; \"Indiquez le motif.\"; if(length(trim(ifempty(1.nom; \"\"))) = 0; \"Indiquez votre nom.\"; \"OK\")))))); \"Action inconnue.\")))}}"
+      },
+      {
+       "name": "moyenne",
+       "value": "{{round((7.p1 + 7.p2 + 7.p3) / max(1; (if(7.p1 > 0; 1; 0) + if(7.p2 > 0; 1; 0) + if(7.p3 > 0; 1; 0))) * 10) / 10}}"
+      },
+      {
+       "name": "mini",
+       "value": "{{min(if(7.p1 > 0; 7.p1; 9999); if(7.p2 > 0; 7.p2; 9999); if(7.p3 > 0; 7.p3; 9999))}}"
+      },
+      {
+       "name": "seuil",
+       "value": "{{round(7.lfck * if(7.lage >= 28; 1; if(7.lage >= 21; 0.95; if(7.lage >= 14; 0.85; 0.65))) * 10) / 10}}"
+      },
+      {
+       "name": "plancher",
+       "value": "{{if(7.lage >= 28; 7.lfck - 4; 0)}}"
+      },
+      {
+       "name": "reference",
+       "value": "B{{formatDate(now; \"YYMMDD-HHmmss\"; \"Africa/Djibouti\")}}"
+      },
+      {
+       "name": "valeurs",
+       "value": "{{7.p1}}{{if(7.p2 > 0; \" / \"; \"\")}}{{if(7.p2 > 0; 7.p2; \"\")}}{{if(7.p3 > 0; \" / \"; \"\")}}{{if(7.p3 > 0; 7.p3; \"\")}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 9,
+   "module": "builtin:BasicIfElse",
+   "version": 1,
+   "follows": 8,
+   "config": {}
+  },
+  {
+   "id": 10,
+   "module": "builtin:BasicFeeder",
+   "version": 1,
+   "label": "Un essai par âge",
+   "parent": {
+    "moduleId": 9,
+    "kind": "branch",
+    "index": 0,
+    "label": "Prélèvement accepté",
+    "conditions": [
+     [
+      {
+       "a": "{{8.controle}}",
+       "o": "text:equal",
+       "b": "OK"
+      },
+      {
+       "a": "{{1.action}}",
+       "o": "text:equal",
+       "b": "prelevement"
+      }
+     ]
+    ]
+   },
+   "config": {
+    "mapper": {
+     "array": "{{split(1.ages; \",\")}}"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "module": "google-sheets:addRow",
+   "version": 2,
+   "follows": 10,
+   "label": "Ajouter l'essai au registre",
+   "config": {
+    "parameters": {
+     "__IMTCONN__": "REPLACE_ME_GOOGLE_CONNECTION"
+    },
+    "mapper": {
+     "mode": "map",
+     "spreadsheetId": "REPLACE_ME_SPREADSHEET_ID",
+     "sheetId": "Registre",
+     "tableFirstRow": "A1:Z1",
+     "insertUnformatted": false,
+     "valueInputOption": "RAW",
+     "insertDataOption": "INSERT_ROWS",
+     "values": {
+      "0": "{{8.reference}}-{{10.value}}J",
+      "1": "{{8.reference}}",
+      "2": "{{trim(1.chantier)}}",
+      "3": "{{trim(1.ouvrage)}}",
+      "4": "{{7.fck}}",
+      "5": "{{1.coule_le}}",
+      "6": "{{10.value}}",
+      "7": "{{formatDate(addDays(parseDate(1.coule_le; \"YYYY-MM-DD\"; \"Africa/Djibouti\"); parseNumber(10.value; \".\")); \"YYYY-MM-DD\"; \"Africa/Djibouti\")}}",
+      "11": "À faire",
+      "14": "{{trim(1.saisi_par)}}",
+      "15": "{{1.depot}}",
+      "16": "{{uuid}}"
+     }
+    }
+   }
+  },
+  {
+   "id": 12,
+   "module": "util:TextAggregator",
+   "version": 1,
+   "follows": 11,
+   "label": "Liste des dates",
+   "config": {
+    "parameters": {
+     "feeder": 10,
+     "rowSeparator": ""
+    },
+    "mapper": {
+     "value": "<li>{{10.value}} jours : {{formatDate(addDays(parseDate(1.coule_le; \"YYYY-MM-DD\"; \"Africa/Djibouti\"); parseNumber(10.value; \".\")); \"YYYY-MM-DD\"; \"Africa/Djibouti\")}}</li>"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "follows": 12,
+   "label": "Donner la référence",
+   "config": {
+    "mapper": {
+     "status": 200,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Alerte Béton</title><body style=\"font:18px/1.5 system-ui;max-width:520px;margin:20px auto;padding:0 16px;color:#1d2a30\"><h2>Enregistré</h2><p>Écrivez sur les éprouvettes :</p><p style=\"font-size:26px\"><b>{{8.reference}}</b></p><p>Écrasements prévus :</p><ul>{{12.text}}</ul><p><a href=\"?\">Retour au formulaire</a></p></body></html>"
+    }
+   }
+  },
+  {
+   "id": 14,
+   "module": "google-sheets:updateRow",
+   "version": 2,
+   "label": "Noter le résultat suffisant",
+   "parent": {
+    "moduleId": 9,
+    "kind": "branch",
+    "index": 1,
+    "label": "Résultat suffisant",
+    "conditions": [
+     [
+      {
+       "a": "{{8.controle}}",
+       "o": "text:equal",
+       "b": "OK"
+      },
+      {
+       "a": "{{1.action}}",
+       "o": "text:equal",
+       "b": "resultat"
+      },
+      {
+       "a": "{{8.moyenne}}",
+       "o": "number:greaterorequal",
+       "b": "{{8.seuil}}"
+      },
+      {
+       "a": "{{8.mini}}",
+       "o": "number:greaterorequal",
+       "b": "{{8.plancher}}"
+      }
+     ]
+    ]
+   },
+   "config": {
+    "parameters": {
+     "__IMTCONN__": "REPLACE_ME_GOOGLE_CONNECTION"
+    },
+    "mapper": {
+     "mode": "map",
+     "spreadsheetId": "REPLACE_ME_SPREADSHEET_ID",
+     "sheetId": "Registre",
+     "tableFirstRow": "A1:Z1",
+     "rowNumber": "{{6.array[1].ligne}}",
+     "valueInputOption": "RAW",
+     "values": {
+      "8": "{{formatDate(parseDate(1.essai_le; \"YYYY-MM-DD\"; \"Africa/Djibouti\"); \"YYYY-MM-DD\"; \"Africa/Djibouti\")}}",
+      "9": "{{8.valeurs}}",
+      "10": "{{8.moyenne}}",
+      "11": "{{if(7.lage >= 28; \"Résistance atteinte\"; \"Conforme à cet âge\")}}"
+     }
+    }
+   }
+  },
+  {
+   "id": 15,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "follows": 14,
+   "label": "Confirmer",
+   "config": {
+    "mapper": {
+     "status": 200,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Alerte Béton</title><body style=\"font:18px/1.5 system-ui;max-width:520px;margin:20px auto;padding:0 16px;color:#1d2a30\"><h2>Résultat enregistré</h2><p>Moyenne : <b>{{8.moyenne}} MPa</b>. Repère à {{7.lage}} jours : {{8.seuil}} MPa.</p><p><a href=\"?\">Retour au formulaire</a></p></body></html>"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "module": "google-sheets:updateRow",
+   "version": 2,
+   "label": "Noter le résultat faible",
+   "parent": {
+    "moduleId": 9,
+    "kind": "branch",
+    "index": 2,
+    "label": "Résultat faible",
+    "conditions": [
+     [
+      {
+       "a": "{{8.controle}}",
+       "o": "text:equal",
+       "b": "OK"
+      },
+      {
+       "a": "{{1.action}}",
+       "o": "text:equal",
+       "b": "resultat"
+      }
+     ]
+    ]
+   },
+   "config": {
+    "parameters": {
+     "__IMTCONN__": "REPLACE_ME_GOOGLE_CONNECTION"
+    },
+    "mapper": {
+     "mode": "map",
+     "spreadsheetId": "REPLACE_ME_SPREADSHEET_ID",
+     "sheetId": "Registre",
+     "tableFirstRow": "A1:Z1",
+     "rowNumber": "{{6.array[1].ligne}}",
+     "valueInputOption": "RAW",
+     "values": {
+      "8": "{{formatDate(parseDate(1.essai_le; \"YYYY-MM-DD\"; \"Africa/Djibouti\"); \"YYYY-MM-DD\"; \"Africa/Djibouti\")}}",
+      "9": "{{8.valeurs}}",
+      "10": "{{8.moyenne}}",
+      "11": "{{if(7.lage >= 28; \"Décision attendue\"; \"À surveiller\")}}"
+     }
+    }
+   }
+  },
+  {
+   "id": 17,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "follows": 16,
+   "label": "Confirmer, ingénieur prévenu",
+   "config": {
+    "mapper": {
+     "status": 200,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Alerte Béton</title><body style=\"font:18px/1.5 system-ui;max-width:520px;margin:20px auto;padding:0 16px;color:#1d2a30\"><h2>Résultat enregistré</h2><p>Moyenne : <b>{{8.moyenne}} MPa</b>. Repère à {{7.lage}} jours : {{8.seuil}} MPa.</p><p>Le résultat est faible. L'ingénieur est prévenu.</p><p><a href=\"?\">Retour au formulaire</a></p></body></html>"
+    }
+   }
+  },
+  {
+   "id": 18,
+   "module": "google-email:sendAnEmail",
+   "version": 4,
+   "follows": 17,
+   "label": "Prévenir l'ingénieur",
+   "config": {
+    "parameters": {
+     "__IMTCONN__": "REPLACE_ME_GMAIL_CONNECTION"
+    },
+    "mapper": {
+     "to": [
+      "{{7.ingenieur}}"
+     ],
+     "bodyType": "rawHtml",
+     "subject": "[Alerte Béton] {{if(7.lage >= 28; \"Décision attendue\"; \"À surveiller\")}} : {{6.array[1].reference}}, {{7.lage}} jours",
+     "content": "<h3>Résultat faible</h3><p><b>{{escapeHTML(6.array[1].chantier)}}</b>, {{escapeHTML(6.array[1].ouvrage)}}<br>Référence {{6.array[1].reference}}, coulé le {{6.array[1].coule}}</p><p>Éprouvettes : {{8.valeurs}} MPa<br>Moyenne : <b>{{8.moyenne}} MPa</b><br>Résistance demandée fck : {{7.lfck}} MPa<br>Repère à {{7.lage}} jours : {{8.seuil}} MPa<br>Prévu le {{6.array[1].prevu}}, écrasé le {{1.essai_le}}</p>{{if(7.lage >= 28; \"<p>Une décision est nécessaire : <a href='\"; \"<p>Alerte seulement. Attendez les essais suivants avant de conclure. <!--\")}}{{7.url}}?page=decision&amp;reference={{encodeURL(6.array[1].reference)}}&amp;age={{7.lage}}&amp;jeton={{6.array[1].jeton}}{{if(7.lage >= 28; \"'>enregistrer ma décision</a></p>\"; \"--></p>\")}}<p style=\"color:#666\">Ce contrôle aide au suivi. Il ne remplace pas la vérification complète selon la norme et le marché.</p>"
+    }
+   }
+  },
+  {
+   "id": 19,
+   "module": "google-sheets:updateRow",
+   "version": 2,
+   "label": "Noter la décision",
+   "parent": {
+    "moduleId": 9,
+    "kind": "branch",
+    "index": 3,
+    "label": "Décision de l'ingénieur",
+    "conditions": [
+     [
+      {
+       "a": "{{8.controle}}",
+       "o": "text:equal",
+       "b": "OK"
+      },
+      {
+       "a": "{{1.action}}",
+       "o": "text:equal",
+       "b": "decision"
+      }
+     ]
+    ]
+   },
+   "config": {
+    "parameters": {
+     "__IMTCONN__": "REPLACE_ME_GOOGLE_CONNECTION"
+    },
+    "mapper": {
+     "mode": "map",
+     "spreadsheetId": "REPLACE_ME_SPREADSHEET_ID",
+     "sheetId": "Registre",
+     "tableFirstRow": "A1:Z1",
+     "rowNumber": "{{6.array[1].ligne}}",
+     "valueInputOption": "RAW",
+     "values": {
+      "11": "Décision prise",
+      "12": "{{1.decision}} : {{trim(1.commentaire)}}",
+      "13": "{{trim(1.nom)}}, {{formatDate(now; \"YYYY-MM-DD HH:mm\"; \"Africa/Djibouti\")}}"
+     }
+    }
+   }
+  },
+  {
+   "id": 20,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "follows": 19,
+   "label": "Confirmer la décision",
+   "config": {
+    "mapper": {
+     "status": 200,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Alerte Béton</title><body style=\"font:18px/1.5 system-ui;max-width:520px;margin:20px auto;padding:0 16px;color:#1d2a30\"><h2>Décision enregistrée</h2><p>{{1.decision}}, par {{escapeHTML(1.nom)}}.</p><p><a href=\"?\">Retour au formulaire</a></p></body></html>"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "label": "Refuser et expliquer",
+   "parent": {
+    "moduleId": 9,
+    "kind": "branch",
+    "index": 4,
+    "label": "Saisie refusée"
+   },
+   "config": {
+    "mapper": {
+     "status": 400,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Alerte Béton</title><body style=\"font:18px/1.5 system-ui;max-width:520px;margin:20px auto;padding:0 16px;color:#1d2a30\"><h2>Non enregistré</h2><p>{{8.controle}}</p><p>Utilisez le bouton Retour du téléphone pour corriger.</p><p><a href=\"?\">Retour au formulaire</a></p></body></html>"
+    }
+   }
+  },
+  {
+   "id": 22,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "label": "Dire que l'écriture a échoué",
+   "parent": {
+    "moduleId": 11,
+    "kind": "errorHandler"
+   },
+   "config": {
+    "mapper": {
+     "status": 500,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Alerte Béton</title><body style=\"font:18px/1.5 system-ui;max-width:520px;margin:20px auto;padding:0 16px;color:#1d2a30\"><h2>Enregistrement incomplet</h2><p>Le registre n'a pas répondu. Notez vos valeurs et vérifiez le registre avant de recommencer.</p><p><a href=\"?\">Retour au formulaire</a></p></body></html>"
+    }
+   }
+  },
+  {
+   "id": 23,
+   "module": "builtin:Commit",
+   "version": 1,
+   "follows": 22,
+   "config": {}
+  },
+  {
+   "id": 24,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "label": "Dire que l'écriture a échoué",
+   "parent": {
+    "moduleId": 14,
+    "kind": "errorHandler"
+   },
+   "config": {
+    "mapper": {
+     "status": 500,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><body style=\"font:18px/1.5 system-ui;padding:20px\"><h2>Enregistrement incomplet</h2><p>Le registre n'a pas répondu. Notez vos valeurs et vérifiez le registre avant de recommencer.</p><p><a href=\"?\">Retour au formulaire</a></p></body></html>"
+    }
+   }
+  },
+  {
+   "id": 25,
+   "module": "builtin:Commit",
+   "version": 1,
+   "follows": 24,
+   "config": {}
+  },
+  {
+   "id": 26,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "label": "Dire que l'écriture a échoué",
+   "parent": {
+    "moduleId": 16,
+    "kind": "errorHandler"
+   },
+   "config": {
+    "mapper": {
+     "status": 500,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><body style=\"font:18px/1.5 system-ui;padding:20px\"><h2>Enregistrement incomplet</h2><p>Le registre n'a pas répondu. Notez vos valeurs et vérifiez le registre avant de recommencer.</p><p><a href=\"?\">Retour au formulaire</a></p></body></html>"
+    }
+   }
+  },
+  {
+   "id": 27,
+   "module": "builtin:Commit",
+   "version": 1,
+   "follows": 26,
+   "config": {}
+  },
+  {
+   "id": 28,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "label": "Dire que l'écriture a échoué",
+   "parent": {
+    "moduleId": 19,
+    "kind": "errorHandler"
+   },
+   "config": {
+    "mapper": {
+     "status": 500,
+     "headers": [
+      {
+       "key": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      }
+     ],
+     "body": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><body style=\"font:18px/1.5 system-ui;padding:20px\"><h2>Enregistrement incomplet</h2><p>Le registre n'a pas répondu. Notez vos valeurs et vérifiez le registre avant de recommencer.</p><p><a href=\"?\">Retour au formulaire</a></p></body></html>"
+    }
+   }
+  },
+  {
+   "id": 29,
+   "module": "builtin:Commit",
+   "version": 1,
+   "follows": 28,
+   "config": {}
+  }
+ ]
+}

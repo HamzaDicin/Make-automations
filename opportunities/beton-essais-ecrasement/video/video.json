@@ -1,0 +1,22 @@
+{
+  "language": "fr",
+  "style": "clay",
+  "product_name": "Alerte Béton",
+  "voice": {"voice_id": "fsYODoWLWYJ5ai6CAN3M", "name": "Tony - Punchy Ad & Social", "model_id": "eleven_v4"},
+  "scenes": [
+    {"type": "hook", "icon": "calendar", "headline": "Essai oublié ?", "say": "Vingt-huit jours après le coulage, qui pense à l'essai d'écrasement ?"},
+    {"type": "statement", "headline": "Une date ratée ne revient pas", "say": "Si la date passe, vous n'avez plus de vrai résultat à vingt-huit jours."},
+    {"type": "flow", "headline": "Du coulage à la décision", "nodes": [
+      {"icon": "form", "label": "Coulage saisi"},
+      {"icon": "calendar", "label": "Dates calculées"},
+      {"icon": "bell", "label": "Rappel le matin"},
+      {"icon": "check", "label": "Résultat contrôlé"}],
+      "say": "Alerte Béton calcule les dates, vous rappelle les essais chaque matin, et contrôle chaque résultat."},
+    {"type": "sheet", "headline": "Un registre clair", "columns": ["Ouvrage", "28 jours", "Statut"], "rows": [
+      ["Dalle R+1", "27,4 MPa", "Atteinte"],
+      ["Poteaux", "21,2 MPa", "À décider"],
+      ["Semelles", "Demain", "À faire"]],
+      "say": "Un résultat faible ? L'ingénieur reçoit un e-mail, et c'est lui qui décide."},
+    {"type": "cta", "headline": "Demandez une démo", "say": "Demandez votre démonstration."}
+  ]
+}

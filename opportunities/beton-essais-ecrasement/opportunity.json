@@ -1,0 +1,124 @@
+{
+  "slug": "beton-essais-ecrasement",
+  "title": "Concrete crushing tests that are never forgotten",
+  "scope": {
+    "place": "Djibouti",
+    "sector": "construction engineering"
+  },
+  "target": {
+    "type": "Building and public works contractors, engineering offices and site supervision teams that pour structural concrete",
+    "business_name": null,
+    "website": null,
+    "contacts": {}
+  },
+  "language": {
+    "code": "fr",
+    "name": "French",
+    "why": "The Djibouti Chamber of Commerce publishes its construction-sector pages for engineering offices and contractors in French, and the job adverts found for civil works in Djibouti are in French"
+  },
+  "problem": {
+    "summary": "Every structural pour produces specimens that must be crushed on fixed days. Someone must remember each date, collect the result, compare it with the required strength and get a decision from the engineer when it is low.",
+    "who_suffers": "The site or quality engineer who answers for the concrete, and the technician who takes the specimens",
+    "how_often": "At every pour, then on 2 or 3 fixed dates for each pour",
+    "today": "Not documented for a named Djibouti firm. Assumed: a register in a notebook or spreadsheet, lab results by paper or message (to confirm with a client)",
+    "cost": "A missed test date cannot be recovered. A low result found late means work was built on concrete nobody had accepted. In one Djibouti case, false concrete test results were part of a US criminal case with a payment of about 12.5 million dollars",
+    "complexity": "advanced",
+    "complexity_why": "Stages over several weeks, memory of each specimen, early and final checks with different rules, wrong or repeated entries, and an engineer's decision on low results"
+  },
+  "evidence": [
+    {
+      "claim": "World Bank Doing Business 2019 profile for Djibouti: concrete crushing tests by the national laboratory (LCBE) are a listed step of building a warehouse, at 7, 14 and 21 days",
+      "source": "https://documents1.worldbank.org/curated/en/502291541087486903/pdf/131644-WP-DB2019-PUBLIC-Djibouti.pdf",
+      "seen_on": "2026-12-22"
+    },
+    {
+      "claim": "The 2016 edition describes the same three-step crushing test sequence",
+      "source": "https://documents1.worldbank.org/curated/en/638541468197332058/pdf/100720-WP-Box393241B-PUBLIC-DB2016-DJI.pdf",
+      "seen_on": "2026-12-22"
+    },
+    {
+      "claim": "World Bank housing study (EPTISA): Djibouti has a fairly complete control system, but the pace of building and the ministry's limited means reduce how well it works; the LCBE can test concrete specimens",
+      "source": "https://documents1.worldbank.org/curated/en/701621468197954803/pdf/106285-FRENCH-ESW-P149978-PUBLIC-Box396265b.pdf",
+      "seen_on": "2026-12-22"
+    },
+    {
+      "claim": "US Department of Justice: a concrete contractor in Djibouti admitted fraudulent conduct that included fictitious testing results, and agreed to pay more than 12.5 million dollars",
+      "source": "https://www.justice.gov/usao-sdca/pr/us-navy-concrete-contractor-djibouti-admits-fraudulent-conduct-and-will-pay-more-125",
+      "seen_on": "2026-12-22"
+    },
+    {
+      "claim": "A civil works site post in Djibouti includes following quality controls and closing non-conformity reports (NCR)",
+      "source": "https://jobs.vinci.com/en/job/dschibuti/vie-chef-fe-de-chantier-genie-civil-f-h/1440/17233280064",
+      "seen_on": "2026-12-22"
+    },
+    {
+      "claim": "Trade article: a specimen break that reaches the contractor days late can hold up a pour or a slab handover",
+      "source": "https://constructionexec.com/article/what-testing-delays-actually-cost-a-project-and-how-to-avoid-them/",
+      "seen_on": "2026-12-22"
+    },
+    {
+      "claim": "Concrete supplier note: testing before or after the specified age can change the result",
+      "source": "https://trianglereadymix.com/wp-content/uploads/2024/12/24-11-086_Low-Cylinder-Breaks.pdf",
+      "seen_on": "2026-12-22"
+    }
+  ],
+  "solution": {
+    "starts_when": "The technician fills in a short web form on the phone after taking specimens",
+    "steps": [
+      "Record the pour and work out every crushing date",
+      "Send the engineer one list each morning: today, tomorrow, late, waiting for a decision",
+      "Take the lab result, refuse it if unknown, repeated or too early",
+      "Compare it with the required strength",
+      "If it is low, email the engineer, who records a decision"
+    ],
+    "result": "One register with a date, a result and a status for every specimen set, and no low result without a named decision",
+    "apps": [
+      "Webhooks",
+      "Google Sheets",
+      "Gmail"
+    ]
+  },
+  "alternatives": [
+    "A paper or spreadsheet register: free, but reminds nobody",
+    "Laboratory and ready-mix software exists (for example ESQ Béton, Concrete Dispatch): prices not found"
+  ],
+  "price": {
+    "setup": "suggestion: 60 000 to 100 000 DJF",
+    "monthly": "suggestion: 10 000 DJF for support",
+    "basis": "Our own estimate of the set-up work; not checked against local prices. The user decides"
+  },
+  "score": {
+    "need": 4,
+    "reach": 3,
+    "feasible": 5,
+    "money": 4
+  },
+  "resources": [
+    {
+      "file": "resources/sources.md",
+      "what": "Links and what each one shows"
+    },
+    {
+      "file": "resources/sample-data.csv",
+      "what": "12 invented inputs with expected results"
+    },
+    {
+      "file": "resources/process.md",
+      "what": "The process, its exceptions and the checking rules"
+    }
+  ],
+  "verified_facts": [
+    "Building in Djibouti includes concrete crushing tests at 7, 14 and 21 days in the World Bank's Doing Business 2019 profile",
+    "In NF EN 206/CN the strength class of concrete refers to its strength at 28 days",
+    "In NF EN 206/CN each single test result must be at least fck minus 4 N/mm2",
+    "Testing a specimen before or after its specified age can affect the result"
+  ],
+  "confirm_with_client": [
+    "Test ages in their contract (7 and 28 days, or 7, 14 and 21)",
+    "Early-age alert levels set by their engineer",
+    "Who receives alerts",
+    "How lab results reach the site today",
+    "Specimen shape: enter fck for the same shape that is crushed"
+  ],
+  "researched_on": "2026-12-22"
+}
