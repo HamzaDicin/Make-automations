@@ -1,0 +1,33 @@
+{
+  "slug": "example-salon-bookings",
+  "title": "Salon bookings that never get lost",
+  "scope": {"place": "Exampleville", "sector": "beauty salons"},
+  "target": {"type": "Beauty salons with 2 to 10 staff", "business_name": null, "website": null, "contacts": {}},
+  "language": {"code": "fr", "name": "French", "why": "The salons' pages and customer comments are in French"},
+  "problem": {
+    "summary": "Booking requests arrive as free text in chat and are answered late or forgotten.",
+    "who_suffers": "The owner, who answers between two clients",
+    "how_often": "Several times a day",
+    "today": "Requests are read one by one and copied into a paper diary",
+    "cost": "Clients who get no answer book elsewhere",
+    "complexity": "advanced",
+    "complexity_why": "Different kinds of request need different answers, slots must not clash, and the owner must approve"
+  },
+  "evidence": [
+    {"claim": "FICTIONAL EXAMPLE: customers complain about slow replies", "source": "https://example.com/reviews", "seen_on": "2026-01-01"},
+    {"claim": "FICTIONAL EXAMPLE: salons publish only a phone number, no booking page", "source": "https://example.org/salons", "seen_on": "2026-01-01"}
+  ],
+  "solution": {
+    "starts_when": "A client fills in a form or sends a message",
+    "steps": ["Understand the request", "Check the free slots", "Propose a time", "Owner approves", "Confirm and remind"],
+    "result": "Every request gets an answer and a line in the booking sheet",
+    "apps": ["Webhooks", "OpenRouter", "Google Sheets", "Telegram", "Gmail"]
+  },
+  "alternatives": ["Paid booking apps: need a card and the client to install or sign up"],
+  "price": {"setup": "to confirm", "monthly": "to confirm", "basis": "Suggested only, the user decides"},
+  "score": {"need": 4, "reach": 3, "feasible": 5, "money": 3},
+  "resources": [{"file": "resources/sample-requests.md", "what": "Ten invented requests to test the automation"}],
+  "verified_facts": ["FICTIONAL EXAMPLE: salons take bookings by chat"],
+  "confirm_with_client": ["Opening hours", "Number of chairs"],
+  "researched_on": "2026-01-01"
+}

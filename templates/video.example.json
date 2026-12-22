@@ -1,0 +1,92 @@
+{
+  "language": "fr",
+  "style": "paper",
+  "product_name": "Rendez-vous Facile",
+  "voice": {
+    "voice_id": "",
+    "name": "",
+    "model_id": "eleven_v4"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "icon": "message",
+      "headline": "Encore un client perdu ?",
+      "say": "Un message sans réponse, c'est un client perdu."
+    },
+    {
+      "type": "chat",
+      "headline": "Dix messages. Deux mains.",
+      "messages": [
+        {
+          "text": "Bonjour, une place samedi ?",
+          "time": "10:02"
+        },
+        {
+          "text": "Vous êtes ouverts ?",
+          "time": "10:05"
+        },
+        {
+          "text": "Allô ??",
+          "time": "10:31"
+        }
+      ],
+      "say": "Pendant que vous travaillez, les demandes s'accumulent sur votre téléphone."
+    },
+    {
+      "type": "flow",
+      "headline": "Tout s'enchaîne",
+      "nodes": [
+        {
+          "icon": "message",
+          "label": "Demande reçue"
+        },
+        {
+          "icon": "ai",
+          "label": "L'IA comprend"
+        },
+        {
+          "icon": "calendar",
+          "label": "Créneau vérifié"
+        },
+        {
+          "icon": "check",
+          "label": "Vous validez"
+        }
+      ],
+      "say": "Rendez-vous Facile lit chaque demande, vérifie vos créneaux libres, et vous propose la bonne réponse."
+    },
+    {
+      "type": "sheet",
+      "headline": "Un planning clair",
+      "columns": [
+        "Client",
+        "Jour",
+        "Statut"
+      ],
+      "rows": [
+        [
+          "Client A",
+          "Sam. 10:00",
+          "Confirmé"
+        ],
+        [
+          "Client B",
+          "Sam. 11:30",
+          "Confirmé"
+        ],
+        [
+          "Client C",
+          "Lun. 09:00",
+          "À valider"
+        ]
+      ],
+      "say": "Vous validez d'un geste. Votre planning se remplit, et vos clients sont confirmés."
+    },
+    {
+      "type": "cta",
+      "headline": "Demandez une démo",
+      "say": "Demandez votre démonstration aujourd'hui."
+    }
+  ]
+}

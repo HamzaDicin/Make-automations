@@ -1,0 +1,15 @@
+{
+  "product_name": "Rendez-vous Facile",
+  "one_line": "Turns every booking message into a confirmed appointment",
+  "complexity": "advanced",
+  "complex_parts": ["branching", "memory", "human_approval"],
+  "scenarios": [
+    {"name": "[example-salon-bookings] 1 Intake", "id": 0, "url": "https://eu1.make.com/TEAM/scenarios/ID", "role": "Reads the request and proposes a slot", "trigger": "instant", "blueprint": "automation/blueprint-1.json"}
+  ],
+  "connections": [{"app": "OpenRouter", "name": "as shown in Make"}],
+  "usage": {"operations_per_run": 8, "runs_per_month": 60, "operations_per_month": 480},
+  "how_it_works": ["The request arrives", "The AI understands it", "The slot is checked", "The owner approves", "The client is confirmed"],
+  "test": {"status": "not_run", "on": null, "execution_id": null, "note": "why, or what the test proved"},
+  "client_must_connect": ["Google Sheets", "Gmail"],
+  "limits": ["Does not take payments"]
+}

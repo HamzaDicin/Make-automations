@@ -1,0 +1,9 @@
+node_modules/
+.public/
+.env*
+__pycache__/
+.DS_Store
+opportunities/*/video/preview/
+opportunities/*/video/.raw.mp4
+opportunities/*/video/*-silent.mp4
+opportunities/_example/

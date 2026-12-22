@@ -1,0 +1,17 @@
+{
+  "name": "video-studio",
+  "private": true,
+  "type": "module",
+  "description": "20-second vertical explainer videos for automations (Remotion). One video.json per opportunity.",
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.0.0",
+    "@fontsource/cairo": "^5.0.0",
+    "@fontsource/noto-sans-ethiopic": "^5.0.0",
+    "@remotion/bundler": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "lucide-react": "^0.460.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.550"
+  }
+}
